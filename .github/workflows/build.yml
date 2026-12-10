@@ -16,6 +16,7 @@ jobs:
       - name: Build
         run: |
           sed -i 's/\r$//' setup.sh
+          sed -i 's/nFindModuleBase/findModuleBase/g' setup.sh
           bash setup.sh
           cd JingluoEsp
           gradle assembleDebug --no-daemon
