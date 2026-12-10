@@ -17,6 +17,8 @@ jobs:
         run: |
           sed -i 's/\r$//' setup.sh
           sed -i 's/nFindModuleBase/findModuleBase/g' setup.sh
+          sed -i 's/popen(path, "r")/fopen(path, "r")/g' setup.sh
+          sed -i 's/val base = NativeBridge.findModuleBase(pid, "libUE4.so")/val base = try { val p = ProcessBuilder("su", "-c", "cat \/proc\/$pid\/maps | grep libUE4.so | head -1").start(); val line = p.inputStream.bufferedReader().readText().trim(); if (line.isNotEmpty()) line.substringBefore("-").toLong(16) else 0L } catch (e: Exception) { 0L }/g' setup.sh
           bash setup.sh
           cd JingluoEsp
           gradle assembleDebug --no-daemon
